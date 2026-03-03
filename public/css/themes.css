@@ -1,0 +1,101 @@
+/* ================================
+   CSS VARIABLES — DEFAULT (LIGHT)
+================================ */
+:root {
+  --bg-primary:      #f4f1ea;
+  --bg-secondary:    #ffffff;
+  --bg-sidebar:      #2c3e50;
+  --bg-card:         #ffffff;
+  --bg-banner:       #2c3e50;
+
+  --text-primary:    #333333;
+  --text-secondary:  #777777;
+  --text-sidebar:    #ecf0f1;
+  --text-banner:     #f4f1ea;
+  --text-subtitle:   #bdc3c7;
+
+  --accent:          #e67e22;
+  --accent-hover:    #cf6d17;
+  --border:          #e0ddd6;
+  --shadow:          rgba(0,0,0,0.08);
+
+  --star-empty:      #dddddd;
+  --star-filled:     #e67e22;
+
+  --btn-primary:     #2c3e50;
+  --btn-primary-hover: #1a252f;
+  --btn-delete:      #e74c3c;
+  --btn-delete-hover:#c0392b;
+
+  --input-bg:        #fafafa;
+  --input-border:    #dddddd;
+  --input-focus:     #e67e22;
+}
+
+/* ================================
+   DARK THEME
+================================ */
+[data-theme="dark"] {
+  --bg-primary:      #1a1a2e;
+  --bg-secondary:    #16213e;
+  --bg-sidebar:      #0f3460;
+  --bg-card:         #16213e;
+  --bg-banner:       #0f3460;
+
+  --text-primary:    #e0e0e0;
+  --text-secondary:  #a0a0a0;
+  --text-sidebar:    #e0e0e0;
+  --text-banner:     #e0e0e0;
+  --text-subtitle:   #a0a0a0;
+
+  --accent:          #e94560;
+  --accent-hover:    #c73652;
+  --border:          #0f3460;
+  --shadow:          rgba(0,0,0,0.3);
+
+  --star-empty:      #444466;
+  --star-filled:     #e94560;
+
+  --btn-primary:     #0f3460;
+  --btn-primary-hover: #e94560;
+  --btn-delete:      #e94560;
+  --btn-delete-hover:#c73652;
+
+  --input-bg:        #16213e;
+  --input-border:    #0f3460;
+  --input-focus:     #e94560;
+}
+
+/* ================================
+   FOREST THEME
+================================ */
+[data-theme="forest"] {
+  --bg-primary:      #1a2a1a;
+  --bg-secondary:    #1e321e;
+  --bg-sidebar:      #14281e;
+  --bg-card:         #1e321e;
+  --bg-banner:       #14281e;
+
+  --text-primary:    #d4e6d4;
+  --text-secondary:  #8aab8a;
+  --text-sidebar:    #d4e6d4;
+  --text-banner:     #d4e6d4;
+  --text-subtitle:   #8aab8a;
+
+  --accent:          #5cba47;
+  --accent-hover:    #4a9e37;
+  --border:          #2d4a2d;
+  --shadow:          rgba(0,0,0,0.3);
+
+  --star-empty:      #2d4a2d;
+  --star-filled:     #5cba47;
+
+  --btn-primary:     #2d4a2d;
+  --btn-primary-hover:#5cba47;
+  --btn-delete:      #e74c3c;
+  --btn-delete-hover:#c0392b;
+
+  --input-bg:        #1e321e;
+  --input-border:    #2d4a2d;
+  --input-focus:     #5cba47;
+}

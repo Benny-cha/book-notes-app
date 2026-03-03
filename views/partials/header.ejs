@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bennycha — Book Notes</title>
+  <link rel="stylesheet" href="/css/themes.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <!-- IM Fell English Italic — closest web font to Latin Modern Roman Italic -->
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@1&family=Lato:wght@400;600&display=swap" rel="stylesheet" />
+
+    <!-- ================================
+  THEME FIX — runs before page renders
+  prevents white flash on page load
+  ================================ -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  
+</head>
+<body>
+
+<!-- ================================
+     NAME BANNER — top of every page
+================================ -->
+<div class="name-banner">
+  <h1 class="site-name">Bennycha</h1>
+  <p class="site-subtitle">Book Notes & Reviews</p>
+</div>
+
+<!-- ================================
+     LAYOUT — sidebar + main content
+================================ -->
+<div class="layout">
+  <%- include('sidebar') %>
+  <div class="main-content" id="mainContent">

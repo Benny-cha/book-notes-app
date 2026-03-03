@@ -1,0 +1,170 @@
+<%- include('partials/header') %>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>Comments</h1>
+    <p>Leave a comment or read what others think</p>
+  </div>
+
+  <div id="comment-root"></div>
+
+  <!-- Pass comments data safely -->
+  <script id="comments-data" type="application/json">
+    <%- JSON.stringify(comments) %>
+  </script>
+
+  <!-- Pass isAdmin safely -->
+  <script id="admin-data" type="application/json">
+    <%= isAdmin %>
+  </script>
+
+</div>
+
+<script type="text/babel">
+  const CommentSection = ({ initialComments, isAdmin }) => {
+    const [comments, setComments] = React.useState(initialComments);
+    const [name,     setName]     = React.useState('');
+    const [message,  setMessage]  = React.useState('');
+    const [loading,  setLoading]  = React.useState(false);
+    const [success,  setSuccess]  = React.useState(false);
+    const [error,    setError]    = React.useState('');
+
+    const formatDate = (dateStr) => {
+      return new Date(dateStr).toLocaleString('en-US', {
+        year:   'numeric',
+        month:  'long',
+        day:    'numeric',
+        hour:   '2-digit',
+        minute: '2-digit',
+      });
+    };
+
+    const handleSubmit = async (e) => {
+      e.preventDefault();
+      setLoading(true);
+      setError('');
+      setSuccess(false);
+
+      try {
+        const res = await fetch('/comments/api', {
+          method:  'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body:    JSON.stringify({ name, message }),
+        });
+
+        if (!res.ok) throw new Error('Failed to post comment');
+
+        const newComment = await res.json();
+        setComments(prev => [newComment, ...prev]);
+        setName('');
+        setMessage('');
+        setSuccess(true);
+        setTimeout(() => setSuccess(false), 3000);
+      } catch (err) {
+        setError('Something went wrong. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    const handleDelete = async (commentId) => {
+      try {
+        const res = await fetch(`/admin/comments/${commentId}/delete`, {
+          method: 'POST',
+        });
+        if (!res.ok) throw new Error('Failed to delete comment');
+        setComments(prev => prev.filter(c => c.id !== commentId));
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    return (
+      <div>
+        {/* Comment Form */}
+        <div className="comment-form-wrapper">
+          <h2>Leave a Comment</h2>
+
+          {success && (
+            <div className="success-msg">
+              ✅ Comment posted successfully!
+            </div>
+          )}
+          {error && (
+            <div className="error-msg">{error}</div>
+          )}
+
+          <form className="comment-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              placeholder="Your name"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              required
+            />
+            <textarea
+              placeholder="Your message..."
+              rows="4"
+              value={message}
+              onChange={e => setMessage(e.target.value)}
+              required
+            />
+            <button type="submit" disabled={loading}>
+              {loading ? '⏳ Posting...' : 'Post Comment'}
+            </button>
+          </form>
+        </div>
+
+        {/* Comments List */}
+        <div className="comments-list">
+          {comments.length === 0 ? (
+            <div className="empty-state">
+              No comments yet. Be the first to comment!
+            </div>
+          ) : (
+            comments.map(comment => (
+              <div key={comment.id} className="comment-card">
+                <div className="comment-header">
+                  <span className="comment-name">👤 {comment.name}</span>
+                  <span className="comment-date">
+                    🕒 {formatDate(comment.created_at)}
+                  </span>
+                </div>
+                <p className="comment-message">{comment.message}</p>
+
+                {/* Only admin sees delete button */}
+                {isAdmin && (
+                  <button
+                    className="btn-delete"
+                    onClick={() => handleDelete(comment.id)}
+                  >
+                    Delete
+                  </button>
+                )}
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  const commentRoot   = document.getElementById('comment-root');
+  const commentsData  = document.getElementById('comments-data');
+  const adminData     = document.getElementById('admin-data');
+
+  if (commentRoot && commentsData) {
+    const initialComments = JSON.parse(commentsData.textContent || '[]');
+    const isAdmin         = JSON.parse(adminData.textContent || 'false');
+
+    ReactDOM.createRoot(commentRoot).render(
+      <CommentSection
+        initialComments={initialComments}
+        isAdmin={isAdmin}
+      />
+    );
+  }
+</script>
+
+<%- include('partials/footer') %>

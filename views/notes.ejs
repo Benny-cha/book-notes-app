@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+
+<div class="page">
+
+  <div class="page-header">
+    <h1>My Book Notes</h1>
+    <p>Every book I have read and noted</p>
+  </div>
+
+  <div id="search-root" style="margin-bottom: 1.5rem;"></div>
+
+  <% if (notes.length === 0) { %>
+    <div class="empty-state">
+      <p>No notes yet. Check back soon!</p>
+    </div>
+  <% } else { %>
+  <div class="books-grid">
+    <% notes.forEach(note => { %>
+    <a href="/book/<%= note.book_id %>" class="book-card">
+      <div class="book-cover">
+        <img
+          src="<%= note.cover_url || '/images/placeholder.png' %>"
+          alt="<%= note.book_title %>"
+        />
+      </div>
+      <div class="book-info">
+        <h3><%= note.book_title %></h3>
+        <div class="rating">
+          <% for(let i = 1; i <= 10; i++) { %>
+            <span class="star <%= i <= note.rating ? 'filled' : '' %>">★</span>
+          <% } %>
+        </div>
+      </div>
+    </a>
+    <% }) %>
+  </div>
+  <% } %>
+
+</div>
+
+<!-- React Live Search — inline JSX -->
+<script type="text/babel">
+  const BookSearch = () => {
+    const [query, setQuery] = React.useState('');
+
+    React.useEffect(() => {
+      const cards = document.querySelectorAll('.book-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const title = card.querySelector('h3')?.textContent.toLowerCase() || '';
+        const match = title.includes(query.toLowerCase());
+        card.style.display = match ? 'block' : 'none';
+        if (match) visibleCount++;
+      });
+
+      const noRes = document.getElementById('no-results');
+      if (noRes) {
+        noRes.style.display = visibleCount === 0 && query ? 'block' : 'none';
+      }
+    }, [query]);
+
+    return (
+      <div className="search-wrapper">
+        <input
+          type="text"
+          className="live-search"
+          placeholder="🔍 Search your notes..."
+          value={query}
+          onChange={e => setQuery(e.target.value)}
+        />
+        <div
+          id="no-results"
+          style={{ display: 'none' }}
+          className="empty-state"
+        >
+          No books match your search.
+        </div>
+      </div>
+    );
+  };
+
+  const searchRoot = document.getElementById('search-root');
+  if (searchRoot) {
+    ReactDOM.createRoot(searchRoot).render(<BookSearch />);
+  }
+</script>
+
+<%- include('partials/footer') %>

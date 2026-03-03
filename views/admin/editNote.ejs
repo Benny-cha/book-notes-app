@@ -1,0 +1,86 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+
+  <a href="/admin" class="back-link">← Back to Dashboard</a>
+
+  <div class="page-header">
+    <h1>Edit Note</h1>
+  </div>
+
+  <div class="book-detail">
+    <div class="book-cover-large">
+      <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+    </div>
+    <div class="book-meta">
+      <h2><%= book.title %></h2>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <div class="error-msg"><%= error %></div>
+  <% } %>
+
+  <form
+    action="/admin/book/<%= book.bookId %>/notes/<%= note.id %>/edit"
+    method="POST"
+    class="note-form"
+  >
+    <label>Author</label>
+    <input
+      type="text"
+      name="author"
+      value="<%= note.author || '' %>"
+      placeholder="Author name"
+      required
+    />
+
+    <label>Note Title</label>
+    <input
+      type="text"
+      name="note_title"
+      value="<%= note.note_title || '' %>"
+      placeholder="e.g. Key Takeaways, My Thoughts..."
+      required
+    />
+
+    <label>Your Note</label>
+    <textarea
+      name="note"
+      class="auto-expand"
+      required
+    ><%= note.note %></textarea>
+
+  <label>Rating (1 - 10)</label>
+  <select name="rating">
+    <% for(let i = 1; i <= 10; i++) { %>
+      <option value="<%= i %>" <%= note.rating === i ? 'selected' : '' %>>
+        ⭐ <%= i %>
+      </option>
+    <% } %>
+  </select>
+
+    <label>Recommend (1 - 10)</label>
+    <input
+      type="number"
+      name="recommend"
+      min="1"
+      max="10"
+      value="<%= note.recommend || 10 %>"
+      required
+    />
+
+    <label>Date Added</label>
+    <input
+      type="date"
+      name="date_added"
+      value="<%= note.date_added ? new Date(note.date_added).toISOString().split('T')[0] : '' %>"
+      required
+    />
+
+    <button type="submit">Update Note</button>
+  </form>
+
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,112 @@
+<%- include('partials/header') %>
+
+<div class="page">
+
+  <a href="/notes" class="back-link">← Back to Books</a>
+
+  <div class="book-detail">
+    <div class="book-cover-large">
+      <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+    </div>
+    <div class="book-meta">
+      
+      <h1>
+        <%= book.title %>
+        <% if (notes.length > 0 && notes[0].author) { %>
+          <span class="book-by">— by <%= notes[0].author %></span>
+        <% } %>
+      </h1>
+
+      <!-- React Star Rating mounts here -->
+      <% if (notes.length > 0) { %>
+        <div id="star-root" data-rating="<%= notes[0].rating %>"></div>
+      <% } %>
+
+      <p class="book-summary"><%= book.summary %></p>
+
+      <% if (notes.length > 0 && notes[0].recommend) { %>
+        <div class="recommend-badge">
+          📖 <%= notes[0].recommend %>/10 would recommend
+        </div>
+      <% } %>
+
+      <% if (notes.length > 0 && notes[0].date_added) { %>
+        <p class="date-added">
+          📅 Added:
+          <%= new Date(notes[0].date_added).toLocaleDateString('en-US', {
+            year:  'numeric',
+            month: 'long',
+            day:   'numeric'
+          }) %>
+        </p>
+      <% } %>
+
+      
+        <a href="https://www.amazon.com/s?k=<%= encodeURIComponent(book.title) %>"
+        target="_blank"
+        class="amazon-link"
+      >🛒 Buy on Amazon</a>
+
+    </div>
+  </div>
+
+  <div class="notes-section">
+    <h2>My Notes</h2>
+    <% if (notes.length === 0) { %>
+      <div class="empty-state">
+        <p>No notes for this book yet.</p>
+      </div>
+    <% } else { %>
+      <% notes.forEach(note => { %>
+      <div class="note-card">
+        <% if (note.note_title) { %>
+          <h3 class="note-title"><%= note.note_title %></h3>
+        <% } %>
+        <p class="note-text"><%= note.note %></p>
+      </div>
+      <% }) %>
+    <% } %>
+  </div>
+
+</div>
+
+<!-- React Star Rating — inline JSX -->
+<script type="text/babel">
+  const StarRating = ({ rating }) => {
+    const [hovered, setHovered] = React.useState(null);
+    const total = 10;
+
+    return (
+      <div className="star-rating-react">
+        {[...Array(total)].map((_, i) => {
+          const starValue = i + 1;
+          const isFilled  = hovered
+            ? starValue <= hovered
+            : starValue <= rating;
+          return (
+            <span
+              key={i}
+              className={`star-react ${isFilled ? 'filled' : ''}`}
+              onMouseEnter={() => setHovered(starValue)}
+              onMouseLeave={() => setHovered(null)}
+              title={`${starValue}/10`}
+            >
+              ★
+            </span>
+          );
+        })}
+        <span className="star-label">
+          {hovered ? `${hovered}/10` : `${rating}/10`}
+        </span>
+      </div>
+    );
+  };
+
+  const starRoot = document.getElementById('star-root');
+  if (starRoot) {
+    const rating = parseInt(starRoot.dataset.rating) || 0;
+    ReactDOM.createRoot(starRoot).render(<StarRating rating={rating} />);
+  }
+</script>
+
+<%- include('partials/footer') %>

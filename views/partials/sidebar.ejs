@@ -1,0 +1,76 @@
+<div class="sidebar" id="sidebar">
+
+  <div class="sidebar-top">
+    <div class="sidebar-brand">
+      <span class="brand-icon">📚</span>
+      <span class="brand-text">Book Notes</span>
+    </div>
+    <button class="collapse-btn" id="collapseBtn">&#8249;</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="/notes" class="nav-item">
+      <span class="nav-icon">📖</span>
+      <span class="nav-text">My Notes</span>
+    </a>
+    <a href="/comments" class="nav-item">
+      <span class="nav-icon">💬</span>
+      <span class="nav-text">Comments</span>
+    </a>
+    <% if (isAdmin) { %>
+    <a href="/admin" class="nav-item admin-link">
+      <span class="nav-icon">⚙️</span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+    <a href="/admin/logout" class="nav-item logout-link">
+      <span class="nav-icon">🚪</span>
+      <span class="nav-text">Logout</span>
+    </a>
+    <% } %>
+  </nav>
+
+  <div class="sidebar-theme">
+    <div id="theme-root"></div>
+  </div>
+
+</div>
+
+<!-- Theme Changer inline JSX -->
+<script type="text/babel">
+  const ThemeChanger = () => {
+    const [theme, setTheme] = React.useState(
+      localStorage.getItem('theme') || 'light'
+    );
+
+    React.useEffect(() => {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }, [theme]);
+
+    const themes = [
+      { id: 'light',  icon: '☀️',  label: 'Light'  },
+      { id: 'dark',   icon: '🌑',  label: 'Dark'   },
+      { id: 'forest', icon: '🌿',  label: 'Forest' },
+    ];
+
+    return (
+      <div className="theme-switcher">
+        {themes.map(t => (
+          <button
+            key={t.id}
+            onClick={() => setTheme(t.id)}
+            className={`theme-btn ${theme === t.id ? 'active' : ''}`}
+            title={t.label}
+          >
+            {t.icon}
+          </button>
+        ))}
+      </div>
+    );
+  };
+
+  const themeRoot = document.getElementById('theme-root');
+  if (themeRoot) {
+    ReactDOM.createRoot(themeRoot).render(<ThemeChanger />);
+  }
+</script>

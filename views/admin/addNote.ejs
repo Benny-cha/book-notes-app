@@ -1,0 +1,86 @@
+<%- include('../partials/header') %>
+
+<div class="page">
+
+  <a href="/admin" class="back-link">← Back to Dashboard</a>
+
+  <div class="page-header">
+    <h1>Add Note</h1>
+  </div>
+
+  <div class="book-detail">
+    <div class="book-cover-large">
+      <img src="<%= book.coverUrl %>" alt="<%= book.title %>" />
+    </div>
+    <div class="book-meta">
+      <h2><%= book.title %></h2>
+      <p class="book-author">by <%= book.author %></p>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <div class="error-msg"><%= error %></div>
+  <% } %>
+
+  <form
+    action="/admin/book/<%= book.bookId %>/notes/add"
+    method="POST"
+    class="note-form"
+  >
+    <input type="hidden" name="book_title" value="<%= book.title %>" />
+    <input type="hidden" name="cover_url"  value="<%= book.coverUrl %>" />
+    <input type="hidden" name="author"     value="<%= book.author %>" />
+
+    <label>Note Title</label>
+    <input
+      type="text"
+      name="note_title"
+      placeholder="e.g. Key Takeaways, My Thoughts, Chapter Summary..."
+      required
+    />
+
+    <label>Your Note</label>
+    <textarea
+      name="note"
+      class="auto-expand"
+      placeholder="Write your note here... press Enter for new paragraphs"
+      required
+    ></textarea>
+
+  <label>Rating (1 - 10)</label>
+  <select name="rating">
+    <option value="1">⭐ 1</option>
+    <option value="2">⭐ 2</option>
+    <option value="3">⭐ 3</option>
+    <option value="4">⭐ 4</option>
+    <option value="5">⭐ 5</option>
+    <option value="6">⭐ 6</option>
+    <option value="7">⭐ 7</option>
+    <option value="8">⭐ 8</option>
+    <option value="9">⭐ 9</option>
+    <option value="10" selected>⭐ 10</option>
+  </select>
+
+    <label>Recommend (1 - 10)</label>
+    <input
+      type="number"
+      name="recommend"
+      min="1"
+      max="10"
+      value="10"
+      required
+    />
+
+    <label>Date Added</label>
+    <input
+      type="date"
+      name="date_added"
+      required
+    />
+
+    <button type="submit">Save Note</button>
+  </form>
+
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,906 @@
+/* ================================
+   RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+/* ================================
+   THEME SWITCHER
+================================ */
+.theme-switcher {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  padding: 0.5rem 0;
+}
+
+.theme-btn {
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.theme-btn:hover {
+  transform: scale(1.2);
+}
+
+.theme-btn.active {
+  border-color: rgba(255,255,255,0.5);
+}
+
+/* ================================
+   REACT STAR RATING
+================================ */
+.star-rating-react {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0.5rem 0;
+  flex-wrap: wrap;
+}
+
+.star-react {
+  font-size: 1.4rem;
+  color: var(--star-empty);
+  cursor: pointer;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.star-react.filled {
+  color: var(--star-filled);
+}
+
+.star-react:hover {
+  transform: scale(1.3);
+}
+
+.star-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-left: 0.5rem;
+  font-weight: 600;
+}
+
+/* ================================
+   LIVE SEARCH
+================================ */
+.search-wrapper {
+  max-width: 400px;
+  margin-bottom: 1rem;
+}
+
+.live-search {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.live-search:focus {
+  border-color: var(--input-focus);
+}
+
+/* ================================
+   SUCCESS MESSAGE
+================================ */
+.success-msg {
+  background-color: #eafaf1;
+  color: #27ae60;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border-left: 4px solid #27ae60;
+  margin-bottom: 1rem;
+}
+
+/* ================================
+   NAME BANNER
+================================ */
+.name-banner {
+  padding: 1.5rem 2.5rem;
+  background-color: var(--bg-banner);
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  width: 100%;
+}
+
+.site-name {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 2.8rem;
+  color: var(--text-banner);
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.site-subtitle {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-subtitle);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ================================
+   LAYOUT
+================================ */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ================================
+   SIDEBAR
+================================ */
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  transition: width 0.3s ease;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.sidebar.collapsed {
+  width: 65px;
+}
+
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  overflow: hidden;
+}
+
+.brand-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  color: var(--text-sidebar);
+  font-size: 1rem;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .brand-text {
+  opacity: 0;
+  width: 0;
+}
+
+.collapse-btn {
+  background: none;
+  border: none;
+  color: var(--text-sidebar);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  flex-shrink: 0;
+}
+
+.collapse-btn:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.75rem 0.6rem;
+  border-radius: 8px;
+  color: var(--text-sidebar);
+  transition: background-color 0.3s;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.nav-item:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  font-size: 0.95rem;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar.collapsed .nav-text {
+  opacity: 0;
+  width: 0;
+}
+
+.admin-link {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 1rem;
+}
+
+.logout-link {
+  color: #e74c3c;
+}
+
+/* theme switcher at bottom of sidebar */
+.sidebar-theme {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ================================
+   PAGE
+================================ */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+
+.page-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ================================
+   BOOKS GRID
+================================ */
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.5rem;
+}
+
+.book-card {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  display: block;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--shadow);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background-color: var(--border);
+}
+
+.book-info {
+  padding: 0.8rem;
+}
+
+.book-info h3 {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  line-height: 1.3;
+}
+
+.book-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ================================
+   STAR RATING
+================================ */
+.rating {
+  display: flex;
+  gap: 2px;
+  margin: 0.3rem 0;
+  flex-wrap: wrap;
+}
+
+.star {
+  color: var(--star-empty);
+  font-size: 0.9rem;
+}
+
+.star.filled {
+  color: var(--star-filled);
+}
+
+.rating.large .star {
+  font-size: 1.3rem;
+}
+
+/* ================================
+   BOOK DETAIL PAGE
+================================ */
+.back-link {
+  display: inline-block;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  transition: color 0.3s;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.book-detail {
+  display: flex;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+  align-items: flex-start;
+}
+
+.book-cover-large img {
+  width: 320px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px var(--shadow);
+}
+
+.book-meta h1 {
+  font-size: 1.8rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.book-by {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: normal;
+}
+
+.book-author {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.book-summary {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-top: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.recommend-badge {
+  display: inline-block;
+  background-color: var(--accent);
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.date-added {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-top: 0.6rem;
+}
+
+.amazon-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.2rem;
+  background-color: var(--btn-primary);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.amazon-link:hover {
+  background-color: #e68a00;
+}
+
+/* ================================
+   NOTES SECTION
+================================ */
+.notes-section {
+  margin-top: 1.5rem;
+}
+
+.notes-section h2 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.note-card {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  word-break: break-word;   
+  overflow-wrap: break-word; 
+  overflow: hidden; 
+}
+
+.note-title {
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-text {
+  color: var(--text-primary);
+  line-height: 1.8;
+  margin-bottom: 0.6rem;
+  white-space: pre-wrap;
+  word-break: break-word; 
+  overflow-wrap: break-word;
+}
+
+.note-date {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+}
+
+/* ================================
+   COMMENTS PAGE
+================================ */
+.comment-form-wrapper {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  max-width: 600px;
+}
+
+.comment-form-wrapper h2 {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.comment-card {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.comment-name {
+  font-weight: bold;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.comment-date {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.comment-message {
+  color: var(--text-primary);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* ================================
+   FORMS
+================================ */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s;
+  background-color: var(--input-bg);
+  color: var(--text-primary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--input-focus);
+  background-color: var(--bg-card);
+}
+
+textarea {
+  resize: none;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+button[type="submit"] {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--btn-primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  align-self: flex-start;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+/* ================================
+   BUTTONS
+================================ */
+.btn-delete {
+  padding: 0.35rem 0.9rem;
+  background-color: var(--btn-primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-delete:hover {
+  background-color: var(--btn-delete-hover);
+}
+
+.btn-edit {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  background-color: var(--btn-primary);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-edit:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-add {
+  display: inline-block;
+  padding: 0.4rem 0.9rem;
+  background-color: var(--accent);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  transition: background-color 0.3s;
+  margin-top: 0.5rem;
+}
+
+.btn-add:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ================================
+   ADMIN SECTION
+================================ */
+.admin-section {
+  margin-bottom: 3rem;
+}
+
+.admin-section h2 {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+.search-form {
+  display: flex;
+  gap: 0.8rem;
+  max-width: 500px;
+}
+
+.search-form input {
+  flex: 1;
+}
+
+.search-form button {
+  align-self: auto;
+  white-space: nowrap;
+}
+
+.admin-notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-note-card {
+  background-color: var(--bg-card);
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px var(--shadow);
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.admin-note-card img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.admin-note-info {
+  flex: 1;
+}
+
+.admin-note-info h3 {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 0.3rem;
+}
+
+.admin-note-info p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.3rem 0;
+}
+
+.admin-note-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ================================
+   NOTE FORM
+================================ */
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 750px;
+  margin-top: 1.5rem;
+}
+
+/* ================================
+   AUTO EXPAND TEXTAREA
+================================ */
+textarea.auto-expand {
+  min-height: 150px;
+  overflow: hidden;
+  resize: none;
+}
+
+/* ================================
+   LOGIN PAGE
+================================ */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+}
+
+.login-card {
+  background-color: var(--bg-card);
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px var(--shadow);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* ================================
+   ERROR & EMPTY STATES
+================================ */
+.error-msg {
+  background-color: #fdecea;
+  color: #e74c3c;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border-left: 4px solid #e74c3c;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  background-color: var(--bg-card);
+  border-radius: 10px;
+}
+
+.error-page {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.error-page h1 {
+  font-size: 3rem;
+  color: #e74c3c;
+  margin-bottom: 1rem;
+}
+
+.error-page p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 65px;
+  }
+
+  .sidebar .brand-text,
+  .sidebar .nav-text {
+    opacity: 0;
+    width: 0;
+  }
+
+  .book-detail {
+    flex-direction: column;
+  }
+
+  .book-cover-large img {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .search-form {
+    flex-direction: column;
+  }
+
+  .comment-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
